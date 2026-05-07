@@ -1,0 +1,8 @@
+module UpperModule {
+
+    interface Uppercase {
+
+        string upper_string(in string str);
+
+    };
+};

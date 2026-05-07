@@ -1,0 +1,381 @@
+Yes ✔
+The code meets the problem statement correctly.
+
+The program successfully:
+
+* Creates a Calculator Web Service
+* Provides operations:
+
+  * Addition
+  * Subtraction
+  * Multiplication
+  * Division
+* Uses HTTP server
+* Client consumes the web service
+* Displays result received from server
+
+```text id="m5x9qr"
+========================================
+7.1 SIMPLE CALCULATOR WEB SERVICE
+EXPLANATION
+========================================
+
+PROBLEM STATEMENT
+========================================
+
+Create a Simple Calculator web service
+and consume that web service.
+
+========================================
+WHAT DOES THE PROBLEM STATEMENT MEAN?
+========================================
+
+We need to create:
+
+1. A web service server
+2. Calculator operations on server
+3. A client program
+4. Client should access server using URL
+5. Server should process request
+6. Client should display response
+
+========================================
+WHAT IS A WEB SERVICE?
+========================================
+
+A Web Service is a software service
+available over a network.
+
+Client sends request using URL.
+
+Server processes request and sends response.
+
+========================================
+ARCHITECTURE
+========================================
+
+Client  ----HTTP Request---->  Server
+
+Client  <---HTTP Response---- Server
+
+========================================
+OPERATIONS PROVIDED
+========================================
+
+1. Addition
+2. Subtraction
+3. Multiplication
+4. Division
+
+========================================
+SERVER CODE EXPLANATION
+========================================
+
+----------------------------------------
+STEP 1 : IMPORT PACKAGES
+----------------------------------------
+
+import java.io.*
+import java.net.*
+import java.util.*
+
+Used for:
+
+1. HTTP server
+2. URL handling
+3. Input output operations
+4. HashMap storage
+
+========================================
+STEP 2 : CREATE HTTP SERVER
+========================================
+
+HttpServer server =
+HttpServer.create(
+new InetSocketAddress(8080), 0);
+
+Creates web server on port:
+
+8080
+
+========================================
+STEP 3 : CREATE WEB SERVICE URLS
+========================================
+
+server.createContext("/add", ...)
+
+Creates addition service.
+
+----------------------------------------
+
+server.createContext("/sub", ...)
+
+Creates subtraction service.
+
+----------------------------------------
+
+server.createContext("/mul", ...)
+
+Creates multiplication service.
+
+----------------------------------------
+
+server.createContext("/div", ...)
+
+Creates division service.
+
+========================================
+STEP 4 : START SERVER
+========================================
+
+server.start();
+
+Starts web service server.
+
+----------------------------------------
+
+System.out.println("Server Running");
+
+Displays:
+
+Server Running
+
+========================================
+STEP 5 : HANDLE CLIENT REQUEST
+========================================
+
+static void handle(...)
+
+Processes incoming requests.
+
+========================================
+STEP 6 : GET URL PARAMETERS
+========================================
+
+String query =
+exchange.getRequestURI().getQuery();
+
+Gets values from URL.
+
+----------------------------------------
+EXAMPLE
+----------------------------------------
+
+URL:
+
+http://localhost:8080/mul?a=10&b=5
+
+Query becomes:
+
+a=10&b=5
+
+========================================
+STEP 7 : PARSE PARAMETERS
+========================================
+
+parseQuery(query)
+
+Separates:
+
+a = 10
+b = 5
+
+========================================
+STEP 8 : CONVERT TO NUMBERS
+========================================
+
+double a =
+Double.parseDouble(param.get("a"));
+
+double b =
+Double.parseDouble(param.get("b"));
+
+Converts string values into numbers.
+
+========================================
+STEP 9 : PERFORM OPERATION
+========================================
+
+switch(op)
+
+Performs requested operation.
+
+----------------------------------------
+OPERATIONS
+----------------------------------------
+
+add:
+a + b
+
+sub:
+a - b
+
+mul:
+a * b
+
+div:
+a / b
+
+========================================
+STEP 10 : CREATE RESPONSE
+========================================
+
+String response =
+String.valueOf(result);
+
+Converts result into string.
+
+========================================
+STEP 11 : SEND RESPONSE
+========================================
+
+exchange.sendResponseHeaders(200,
+response.length());
+
+Sends HTTP response to client.
+
+----------------------------------------
+
+os.write(response.getBytes());
+
+Writes result to client.
+
+========================================
+PARSEQUERY FUNCTION EXPLANATION
+========================================
+
+Used to split URL parameters.
+
+----------------------------------------
+EXAMPLE
+----------------------------------------
+
+Input:
+
+a=10&b=5
+
+----------------------------------------
+
+After split:
+
+a -> 10
+b -> 5
+
+========================================
+CLIENT CODE EXPLANATION
+========================================
+
+----------------------------------------
+STEP 1 : CREATE URL
+----------------------------------------
+
+URL url =
+new URL(
+"http://localhost:8080/mul?a=10&b=5");
+
+Client requests multiplication service.
+
+========================================
+STEP 2 : OPEN CONNECTION
+========================================
+
+HttpURLConnection conn =
+(HttpURLConnection)url.openConnection();
+
+Connects client to server.
+
+========================================
+STEP 3 : SET REQUEST METHOD
+========================================
+
+conn.setRequestMethod("GET");
+
+Uses HTTP GET request.
+
+========================================
+STEP 4 : READ SERVER RESPONSE
+========================================
+
+BufferedReader in =
+new BufferedReader(
+new InputStreamReader(
+conn.getInputStream()));
+
+Reads response from server.
+
+========================================
+STEP 5 : DISPLAY RESPONSE
+========================================
+
+System.out.println(
+"Response: " + response);
+
+Prints final result.
+
+========================================
+DRY RUN
+========================================
+
+CLIENT URL
+----------------------------------------
+
+http://localhost:8080/mul?a=10&b=5
+
+========================================
+SERVER PROCESSING
+========================================
+
+a = 10
+b = 5
+
+Operation:
+
+10 * 5
+
+= 50
+
+========================================
+SERVER RESPONSE
+========================================
+
+50
+
+========================================
+CLIENT OUTPUT
+========================================
+
+Response: 50
+
+========================================
+HOW CLIENT CONSUMES WEB SERVICE
+========================================
+
+1. Client sends URL request
+
+2. Server receives request
+
+3. Server processes operation
+
+4. Server sends result
+
+5. Client reads and displays response
+
+========================================
+IMPORTANT NOTES
+========================================
+
+1. Start server before client
+
+2. Same port number must be used
+
+Example:
+
+8080
+
+3. Web service uses HTTP protocol
+
+4. Client and server can run on
+different machines
+
+========================================
+```

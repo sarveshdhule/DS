@@ -1,0 +1,472 @@
+```text id="b7r9ke"
+========================================
+2.2 MPI MULTIPLICATION PROGRAM EXPLANATION
+========================================
+
+PROBLEM STATEMENT
+========================================
+
+Design a distributed application using MPI where:
+
+1. Root process has an array
+2. Array is divided among worker processes
+3. Each process calculates multiplication of its elements
+4. Intermediate multiplication is displayed
+5. Final multiplication is calculated
+
+========================================
+DOES THE CODE MATCH THE PROBLEM STATEMENT?
+========================================
+
+YES, the code matches the problem statement.
+
+The code performs:
+
+1. MPI distributed computation
+2. Root process creates array
+3. Scatter distributes data
+4. Worker processes calculate local multiplication
+5. Intermediate products displayed
+6. Gather collects local products
+7. Root calculates final product
+
+========================================
+WHAT IS MPI?
+========================================
+
+MPI stands for:
+
+Message Passing Interface
+
+MPI is used for:
+
+1. Parallel Computing
+2. Distributed Systems
+3. Communication between processes
+4. High performance computation
+
+MPI allows multiple processes to work together.
+
+========================================
+IMPORTANT MPI TERMS
+========================================
+
+1. PROCESS
+----------------------------------------
+
+Independent running unit.
+
+Example:
+
+Process 0
+Process 1
+Process 2
+Process 3
+
+----------------------------------------
+
+2. ROOT PROCESS
+----------------------------------------
+
+Usually Process 0.
+
+Responsible for:
+
+1. Creating array
+2. Distributing data
+3. Collecting results
+
+----------------------------------------
+
+3. SCATTER
+----------------------------------------
+
+Scatter means:
+
+Divide and distribute data among processes.
+
+Example:
+
+Array:
+1 2 3 4 5 6 7 8
+
+After Scatter:
+
+Process 0 -> 1 2
+Process 1 -> 3 4
+Process 2 -> 5 6
+Process 3 -> 7 8
+
+----------------------------------------
+
+4. GATHER
+----------------------------------------
+
+Gather means:
+
+Collect results back to root process.
+
+========================================
+CODE EXPLANATION
+========================================
+
+----------------------------------------
+STEP 1 : IMPORT MPI PACKAGE
+----------------------------------------
+
+import mpi.*;
+
+Imports MPI library.
+
+Needed for:
+1. Scatter
+2. Gather
+3. Parallel processing
+
+========================================
+STEP 2 : CREATE CLASS
+========================================
+
+public class MPIMultiply
+
+Creates Java class.
+
+========================================
+STEP 3 : MAIN METHOD
+========================================
+
+public static void main(String args[])
+
+Program execution starts here.
+
+========================================
+STEP 4 : INITIALIZE MPI
+========================================
+
+MPI.Init(args);
+
+Starts MPI environment.
+
+Without this:
+MPI functions will not work.
+
+========================================
+STEP 5 : GET PROCESS RANK
+========================================
+
+int rank = MPI.COMM_WORLD.Rank();
+
+Each process gets unique ID.
+
+Example:
+
+Process 0 -> rank 0
+Process 1 -> rank 1
+Process 2 -> rank 2
+Process 3 -> rank 3
+
+========================================
+STEP 6 : GET NUMBER OF PROCESSES
+========================================
+
+int size = MPI.COMM_WORLD.Size();
+
+Returns total number of processes.
+
+Example:
+
+4
+
+========================================
+STEP 7 : TOTAL ARRAY SIZE
+========================================
+
+int n = 8;
+
+Total elements in array:
+8
+
+========================================
+STEP 8 : CHUNK SIZE
+========================================
+
+int chunkSize = n / size;
+
+If:
+
+n = 8
+size = 4
+
+Then:
+
+chunkSize = 2
+
+Each process gets:
+2 elements
+
+========================================
+STEP 9 : SEND ARRAY
+========================================
+
+int[] send = null;
+
+Main array stored at root process.
+
+========================================
+STEP 10 : RECEIVE ARRAY
+========================================
+
+int[] recv = new int[chunkSize];
+
+Each process stores received chunk here.
+
+========================================
+STEP 11 : ROOT CREATES ARRAY
+========================================
+
+if (rank == 0)
+
+Only root process creates array.
+
+----------------------------------------
+
+send = new int[]{1,2,3,4,5,6,7,8};
+
+Array becomes:
+
+1 2 3 4 5 6 7 8
+
+========================================
+STEP 12 : OTHER PROCESSES
+========================================
+
+else
+send = new int[n];
+
+Worker processes create empty arrays.
+
+========================================
+STEP 13 : SCATTER OPERATION
+========================================
+
+MPI.COMM_WORLD.Scatter(...)
+
+Scatter distributes equal chunks.
+
+----------------------------------------
+AFTER SCATTER
+----------------------------------------
+
+Process 0 -> 1 2
+Process 1 -> 3 4
+Process 2 -> 5 6
+Process 3 -> 7 8
+
+========================================
+STEP 14 : LOCAL PRODUCT VARIABLE
+========================================
+
+int localProd = 1;
+
+Stores local multiplication result.
+
+Initialized with 1 because:
+
+Anything multiplied by 1 remains same.
+
+========================================
+STEP 15 : LOCAL MULTIPLICATION
+========================================
+
+for (int i = 0; i < recv.length; i++)
+localProd *= recv[i];
+
+Each process multiplies its own elements.
+
+----------------------------------------
+EXAMPLES
+----------------------------------------
+
+Process 0:
+
+1 * 2 = 2
+
+Process 1:
+
+3 * 4 = 12
+
+Process 2:
+
+5 * 6 = 30
+
+Process 3:
+
+7 * 8 = 56
+
+========================================
+STEP 16 : PRINT LOCAL PRODUCT
+========================================
+
+System.out.println(
+"Process " + rank +
+" Local Product: " + localProd);
+
+Outputs:
+
+Process 0 Local Product: 2
+Process 1 Local Product: 12
+Process 2 Local Product: 30
+Process 3 Local Product: 56
+
+========================================
+STEP 17 : GATHER ARRAY
+========================================
+
+int[] gathered = new int[size];
+
+Stores local products at root process.
+
+========================================
+STEP 18 : GATHER OPERATION
+========================================
+
+MPI.COMM_WORLD.Gather(...)
+
+Collects local products back to root.
+
+----------------------------------------
+GATHER RESULT
+----------------------------------------
+
+gathered = [2,12,30,56]
+
+========================================
+STEP 19 : ROOT CALCULATES FINAL PRODUCT
+========================================
+
+if (rank == 0)
+
+Only root process calculates final result.
+
+----------------------------------------
+
+int finalProd = 1;
+
+----------------------------------------
+
+for (int i = 0; i < gathered.length; i++)
+finalProd *= gathered[i];
+
+Calculation:
+
+2 * 12 * 30 * 56
+
+= 40320
+
+========================================
+STEP 20 : PRINT FINAL PRODUCT
+========================================
+
+System.out.println("Final Product: " + finalProd);
+
+Output:
+
+Final Product: 40320
+
+========================================
+STEP 21 : FINALIZE MPI
+========================================
+
+MPI.Finalize();
+
+Stops MPI environment.
+
+========================================
+DRY RUN
+========================================
+
+INITIAL ARRAY
+----------------------------------------
+
+1 2 3 4 5 6 7 8
+
+========================================
+SCATTER DISTRIBUTION
+========================================
+
+Process 0 -> 1 2
+Process 1 -> 3 4
+Process 2 -> 5 6
+Process 3 -> 7 8
+
+========================================
+LOCAL PRODUCTS
+========================================
+
+Process 0 -> 2
+Process 1 -> 12
+Process 2 -> 30
+Process 3 -> 56
+
+========================================
+GATHER RESULT
+========================================
+
+[2,12,30,56]
+
+========================================
+FINAL PRODUCT
+========================================
+
+2 * 12 * 30 * 56
+
+= 40320
+
+========================================
+FINAL OUTPUT
+========================================
+
+Process 0 Local Product: 2
+Process 1 Local Product: 12
+Process 2 Local Product: 30
+Process 3 Local Product: 56
+
+Final Product: 40320
+
+========================================
+HOW THIS WORKS ON MULTIPLE MACHINES
+========================================
+
+Machine 1:
+Runs some MPI processes
+
+Machine 2:
+Runs remaining MPI processes
+
+MPI internally handles:
+
+1. Process creation
+2. Communication
+3. Data transfer
+4. Scatter
+5. Gather
+
+Program logic remains same.
+
+========================================
+IMPORTANT NOTE
+========================================
+
+n must be divisible by number of processes.
+
+Example:
+
+n = 8
+np = 4
+
+Each process gets:
+
+2 elements
+
+========================================
+```

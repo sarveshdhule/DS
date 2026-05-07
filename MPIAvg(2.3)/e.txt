@@ -1,0 +1,523 @@
+```text id="t4mn9p"
+========================================
+2.3 MPI AVERAGE PROGRAM EXPLANATION
+========================================
+
+PROBLEM STATEMENT
+========================================
+
+Design a distributed application using MPI where:
+
+1. Root process generates an array
+2. Array is distributed among all processes
+3. Each process gets equal amount of numbers
+4. Each process computes average of its subset
+5. Gather collects all local averages
+6. Root process computes final average
+
+========================================
+DOES THE CODE MATCH THE PROBLEM STATEMENT?
+========================================
+
+YES, the code matches the problem statement.
+
+The code performs:
+
+1. MPI distributed computation
+2. Root process creates array
+3. Scatter distributes data equally
+4. Each process calculates local average
+5. Intermediate averages displayed
+6. Gather collects averages
+7. Root calculates final average
+
+----------------------------------------
+SMALL DIFFERENCE
+----------------------------------------
+
+Problem statement says:
+
+Generate random array
+
+But code uses fixed array:
+
+1 2 3 4 5 6 7 8
+
+Everything else matches perfectly.
+
+========================================
+WHAT IS MPI?
+========================================
+
+MPI stands for:
+
+Message Passing Interface
+
+MPI is used for:
+
+1. Parallel Computing
+2. Distributed Systems
+3. Communication between processes
+4. High performance computation
+
+MPI allows multiple processes to work together.
+
+========================================
+IMPORTANT MPI TERMS
+========================================
+
+1. PROCESS
+----------------------------------------
+
+Independent running unit.
+
+Example:
+
+Process 0
+Process 1
+Process 2
+Process 3
+
+----------------------------------------
+
+2. ROOT PROCESS
+----------------------------------------
+
+Usually Process 0.
+
+Responsible for:
+
+1. Creating array
+2. Distributing data
+3. Collecting results
+
+----------------------------------------
+
+3. SCATTER
+----------------------------------------
+
+Scatter means:
+
+Divide and distribute data among processes.
+
+Example:
+
+Array:
+1 2 3 4 5 6 7 8
+
+After Scatter:
+
+Process 0 -> 1 2
+Process 1 -> 3 4
+Process 2 -> 5 6
+Process 3 -> 7 8
+
+----------------------------------------
+
+4. GATHER
+----------------------------------------
+
+Gather means:
+
+Collect results back to root process.
+
+========================================
+CODE EXPLANATION
+========================================
+
+----------------------------------------
+STEP 1 : IMPORT MPI PACKAGE
+----------------------------------------
+
+import mpi.*;
+
+Imports MPI library.
+
+Needed for:
+1. Scatter
+2. Gather
+3. Parallel processing
+
+========================================
+STEP 2 : CREATE CLASS
+========================================
+
+public class MPIAverage
+
+Creates Java class.
+
+========================================
+STEP 3 : MAIN METHOD
+========================================
+
+public static void main(String args[])
+
+Program execution starts here.
+
+========================================
+STEP 4 : INITIALIZE MPI
+========================================
+
+MPI.Init(args);
+
+Starts MPI environment.
+
+Without this:
+MPI functions will not work.
+
+========================================
+STEP 5 : GET PROCESS RANK
+========================================
+
+int rank = MPI.COMM_WORLD.Rank();
+
+Each process gets unique ID.
+
+Example:
+
+Process 0 -> rank 0
+Process 1 -> rank 1
+Process 2 -> rank 2
+Process 3 -> rank 3
+
+========================================
+STEP 6 : GET NUMBER OF PROCESSES
+========================================
+
+int size = MPI.COMM_WORLD.Size();
+
+Returns total number of processes.
+
+Example:
+
+4
+
+========================================
+STEP 7 : TOTAL ARRAY SIZE
+========================================
+
+int n = 8;
+
+Total elements in array:
+8
+
+========================================
+STEP 8 : CHUNK SIZE
+========================================
+
+int chunkSize = n / size;
+
+If:
+
+n = 8
+size = 4
+
+Then:
+
+chunkSize = 2
+
+Each process gets:
+2 elements
+
+========================================
+STEP 9 : SEND ARRAY
+========================================
+
+int[] send = null;
+
+Main array stored at root process.
+
+========================================
+STEP 10 : RECEIVE ARRAY
+========================================
+
+int[] recv = new int[chunkSize];
+
+Each process stores received chunk here.
+
+========================================
+STEP 11 : ROOT CREATES ARRAY
+========================================
+
+if (rank == 0)
+
+Only root process creates array.
+
+----------------------------------------
+
+send = new int[]{1,2,3,4,5,6,7,8};
+
+Array becomes:
+
+1 2 3 4 5 6 7 8
+
+========================================
+STEP 12 : OTHER PROCESSES
+========================================
+
+else
+send = new int[n];
+
+Worker processes create empty arrays.
+
+========================================
+STEP 13 : SCATTER OPERATION
+========================================
+
+MPI.COMM_WORLD.Scatter(...)
+
+Scatter distributes equal chunks.
+
+----------------------------------------
+AFTER SCATTER
+----------------------------------------
+
+Process 0 -> 1 2
+Process 1 -> 3 4
+Process 2 -> 5 6
+Process 3 -> 7 8
+
+========================================
+STEP 14 : LOCAL SUM VARIABLE
+========================================
+
+double localSum = 0;
+
+Stores sum of local elements.
+
+========================================
+STEP 15 : LOCAL SUM CALCULATION
+========================================
+
+for (int i = 0; i < recv.length; i++)
+localSum += recv[i];
+
+Each process adds its own elements.
+
+----------------------------------------
+EXAMPLES
+----------------------------------------
+
+Process 0:
+
+1 + 2 = 3
+
+Process 1:
+
+3 + 4 = 7
+
+Process 2:
+
+5 + 6 = 11
+
+Process 3:
+
+7 + 8 = 15
+
+========================================
+STEP 16 : LOCAL AVERAGE
+========================================
+
+double localAvg = localSum / recv.length;
+
+Each process calculates average.
+
+----------------------------------------
+EXAMPLES
+----------------------------------------
+
+Process 0:
+
+3 / 2 = 1.5
+
+Process 1:
+
+7 / 2 = 3.5
+
+Process 2:
+
+11 / 2 = 5.5
+
+Process 3:
+
+15 / 2 = 7.5
+
+========================================
+STEP 17 : PRINT LOCAL AVERAGE
+========================================
+
+System.out.println(
+"Process " + rank +
+" Local Avg: " + localAvg);
+
+Outputs:
+
+Process 0 Local Avg: 1.5
+Process 1 Local Avg: 3.5
+Process 2 Local Avg: 5.5
+Process 3 Local Avg: 7.5
+
+========================================
+STEP 18 : GATHER ARRAY
+========================================
+
+double[] gathered = new double[size];
+
+Stores local averages at root process.
+
+========================================
+STEP 19 : GATHER OPERATION
+========================================
+
+MPI.COMM_WORLD.Gather(...)
+
+Collects local averages back to root.
+
+----------------------------------------
+GATHER RESULT
+----------------------------------------
+
+gathered = [1.5,3.5,5.5,7.5]
+
+========================================
+STEP 20 : ROOT CALCULATES FINAL AVERAGE
+========================================
+
+if (rank == 0)
+
+Only root process calculates final result.
+
+----------------------------------------
+
+double finalSum = 0;
+
+----------------------------------------
+
+for (int i = 0; i < gathered.length; i++)
+finalSum += gathered[i];
+
+Calculation:
+
+1.5 + 3.5 + 5.5 + 7.5
+
+= 18
+
+========================================
+STEP 21 : FINAL AVERAGE
+========================================
+
+double finalAvg = finalSum / size;
+
+Calculation:
+
+18 / 4
+
+= 4.5
+
+========================================
+STEP 22 : PRINT FINAL AVERAGE
+========================================
+
+System.out.println("Final Average: " + finalAvg);
+
+Output:
+
+Final Average: 4.5
+
+========================================
+STEP 23 : FINALIZE MPI
+========================================
+
+MPI.Finalize();
+
+Stops MPI environment.
+
+========================================
+DRY RUN
+========================================
+
+INITIAL ARRAY
+----------------------------------------
+
+1 2 3 4 5 6 7 8
+
+========================================
+SCATTER DISTRIBUTION
+========================================
+
+Process 0 -> 1 2
+Process 1 -> 3 4
+Process 2 -> 5 6
+Process 3 -> 7 8
+
+========================================
+LOCAL AVERAGES
+========================================
+
+Process 0 -> 1.5
+Process 1 -> 3.5
+Process 2 -> 5.5
+Process 3 -> 7.5
+
+========================================
+GATHER RESULT
+========================================
+
+[1.5,3.5,5.5,7.5]
+
+========================================
+FINAL AVERAGE
+========================================
+
+(1.5 + 3.5 + 5.5 + 7.5) / 4
+
+= 4.5
+
+========================================
+FINAL OUTPUT
+========================================
+
+Process 0 Local Avg: 1.5
+Process 1 Local Avg: 3.5
+Process 2 Local Avg: 5.5
+Process 3 Local Avg: 7.5
+
+Final Average: 4.5
+
+========================================
+HOW THIS WORKS ON MULTIPLE MACHINES
+========================================
+
+Machine 1:
+Runs some MPI processes
+
+Machine 2:
+Runs remaining MPI processes
+
+MPI internally handles:
+
+1. Process creation
+2. Communication
+3. Data transfer
+4. Scatter
+5. Gather
+
+Program logic remains same.
+
+========================================
+IMPORTANT NOTE
+========================================
+
+n must be divisible by number of processes.
+
+Example:
+
+n = 8
+np = 4
+
+Each process gets:
+
+2 elements
+
+========================================
+```

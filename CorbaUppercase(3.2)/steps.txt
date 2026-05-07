@@ -1,0 +1,114 @@
+========================================
+CORBA UPPERCASE PROGRAM
+RUN COMMANDS
+========================================
+
+----------------------------------------
+STEP 1 : GENERATE CORBA FILES
+----------------------------------------
+
+Run:
+
+idlj -fall Uppercase.idl
+
+This generates:
+1. UppercasePOA.java
+2. UppercaseHelper.java
+3. UppercaseHolder.java
+4. Other CORBA files
+
+----------------------------------------
+STEP 2 : COMPILE PROGRAM
+----------------------------------------
+
+Run:
+
+javac UpperModule/*.java *.java
+
+This compiles:
+1. Generated CORBA files
+2. UppercaseServer.java
+3. UppercaseClient.java
+4. UppercaseImpl.java
+
+----------------------------------------
+STEP 3 : START NAMING SERVICE
+----------------------------------------
+
+Run:
+
+tnameserv -ORBInitialPort 1050
+
+Keep this terminal open.
+
+----------------------------------------
+STEP 4 : RUN SERVER
+----------------------------------------
+
+Open NEW terminal and run:
+
+java UppercaseServer -ORBInitialPort 1050 -ORBInitialHost localhost
+
+Expected Output:
+
+Uppercase Server Ready...
+
+----------------------------------------
+STEP 5 : RUN CLIENT
+----------------------------------------
+
+Open another NEW terminal and run:
+
+java UppercaseClient -ORBInitialPort 1050 -ORBInitialHost localhost
+
+----------------------------------------
+EXAMPLE INPUT
+----------------------------------------
+
+hello world
+
+----------------------------------------
+EXPECTED OUTPUT
+----------------------------------------
+
+Uppercase String: HELLO WORLD
+
+========================================
+IMPORTANT NOTES
+========================================
+
+1. File name and class name must match
+
+Example:
+
+UppercaseServer.java
+
+must contain:
+
+class UppercaseServer
+
+----------------------------------------
+
+2. Keep tnameserv terminal open
+
+----------------------------------------
+
+3. Run server before client
+
+----------------------------------------
+
+4. Port number must be same everywhere
+
+Example:
+
+1050
+
+----------------------------------------
+
+5. IDL file is compulsory in CORBA
+
+----------------------------------------
+
+6. Server and client can run on different machines
+
+========================================

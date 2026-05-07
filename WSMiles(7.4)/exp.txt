@@ -1,0 +1,391 @@
+Yes ✔
+The code meets the problem statement correctly.
+
+The program successfully:
+
+* Creates a web service
+* Takes Miles as input
+* Converts Miles to Kilometers
+* Sends result from server to client
+* Client consumes the web service
+
+```text id="z6k2xp"
+========================================
+7.4 MILES TO KILOMETERS
+WEB SERVICE EXPLANATION
+========================================
+
+PROBLEM STATEMENT
+========================================
+
+Create a web service which takes
+Miles as input and displays
+Kilometers as output and consume
+that web service.
+
+========================================
+WHAT DOES THE PROBLEM STATEMENT MEAN?
+========================================
+
+We need to create:
+
+1. A web service server
+2. Client should send miles value
+3. Server converts miles into kilometers
+4. Server sends result back
+5. Client displays output
+
+========================================
+WHAT IS A WEB SERVICE?
+========================================
+
+A Web Service is a software service
+available over a network.
+
+Client sends request using URL.
+
+Server processes request and sends response.
+
+========================================
+ARCHITECTURE
+========================================
+
+Client ----HTTP Request----> Server
+
+Client <---HTTP Response---- Server
+
+========================================
+CONVERSION FORMULA
+========================================
+
+Kilometers = Miles × 1.6031
+
+========================================
+SERVER CODE EXPLANATION
+========================================
+
+----------------------------------------
+STEP 1 : IMPORT PACKAGES
+----------------------------------------
+
+import java.io.*
+import java.net.*
+import java.util.*
+import com.sun.net.httpserver.*
+
+Used for:
+
+1. HTTP server
+2. URL handling
+3. Input output operations
+4. HashMap storage
+
+========================================
+STEP 2 : CREATE HTTP SERVER
+========================================
+
+HttpServer server =
+HttpServer.create(
+new InetSocketAddress(8080), 0);
+
+Creates web server on port:
+
+8080
+
+========================================
+STEP 3 : CREATE WEB SERVICE
+========================================
+
+server.createContext("/convert", ...)
+
+Creates conversion web service.
+
+========================================
+STEP 4 : START SERVER
+========================================
+
+server.start();
+
+Starts web server.
+
+----------------------------------------
+
+System.out.println("Server Started");
+
+Displays:
+
+Server Started
+
+========================================
+STEP 5 : GET URL QUERY
+========================================
+
+String query =
+exchange.getRequestURI().getQuery();
+
+Gets data from URL.
+
+----------------------------------------
+EXAMPLE
+----------------------------------------
+
+URL:
+
+http://localhost:8080/convert?miles=10
+
+----------------------------------------
+
+Query becomes:
+
+miles=10
+
+========================================
+STEP 6 : PARSE QUERY
+========================================
+
+parseQuery(query)
+
+Separates:
+
+miles = 10
+
+========================================
+STEP 7 : CONVERT TO NUMBER
+========================================
+
+double miles =
+Double.parseDouble(param.get("miles"));
+
+Converts string into number.
+
+========================================
+STEP 8 : PERFORM CONVERSION
+========================================
+
+double result = miles * 1.6031;
+
+----------------------------------------
+EXAMPLE
+----------------------------------------
+
+10 × 1.6031
+
+= 16.031
+
+========================================
+STEP 9 : CREATE RESPONSE
+========================================
+
+String response =
+String.valueOf(result);
+
+Converts result into string.
+
+========================================
+STEP 10 : SEND RESPONSE
+========================================
+
+exchange.sendResponseHeaders(200,
+response.length());
+
+Sends HTTP response.
+
+----------------------------------------
+
+os.write(response.getBytes());
+
+Sends result to client.
+
+========================================
+PARSEQUERY FUNCTION EXPLANATION
+========================================
+
+Used to split URL parameters.
+
+----------------------------------------
+EXAMPLE
+----------------------------------------
+
+Input:
+
+miles=10
+
+----------------------------------------
+
+After splitting:
+
+miles -> 10
+
+========================================
+CLIENT CODE EXPLANATION
+========================================
+
+----------------------------------------
+STEP 1 : TAKE INPUT
+----------------------------------------
+
+Scanner sc = new Scanner(System.in);
+
+Used to take user input.
+
+----------------------------------------
+
+System.out.println("Enter miles:");
+
+Example input:
+
+10
+
+========================================
+STEP 2 : CREATE URL
+========================================
+
+String urlPath =
+"http://localhost:8080/convert?miles="+miles;
+
+----------------------------------------
+EXAMPLE
+----------------------------------------
+
+http://localhost:8080/convert?miles=10
+
+========================================
+STEP 3 : CREATE URL OBJECT
+========================================
+
+URL url = new URL(urlPath);
+
+Creates URL object.
+
+========================================
+STEP 4 : OPEN CONNECTION
+========================================
+
+HttpURLConnection conn =
+(HttpURLConnection)url.openConnection();
+
+Connects client to server.
+
+========================================
+STEP 5 : READ RESPONSE
+========================================
+
+BufferedReader in =
+new BufferedReader(
+new InputStreamReader(
+conn.getInputStream()));
+
+Reads server response.
+
+========================================
+STEP 6 : DISPLAY RESULT
+========================================
+
+System.out.println(response);
+
+Displays final output.
+
+========================================
+DRY RUN
+========================================
+
+USER INPUT
+----------------------------------------
+
+10
+
+========================================
+CLIENT REQUEST
+========================================
+
+http://localhost:8080/convert?miles=10
+
+========================================
+SERVER PROCESSING
+========================================
+
+Miles = 10
+
+----------------------------------------
+
+Kilometers:
+
+10 × 1.6031
+
+= 16.031
+
+========================================
+SERVER RESPONSE
+========================================
+
+16.031
+
+========================================
+CLIENT OUTPUT
+========================================
+
+16.031
+
+========================================
+HOW CLIENT CONSUMES WEB SERVICE
+========================================
+
+1. Client sends URL request
+
+2. Server receives request
+
+3. Server performs conversion
+
+4. Server sends result
+
+5. Client displays output
+
+========================================
+HOW TO RUN
+========================================
+
+----------------------------------------
+STEP 1 : COMPILE SERVER
+----------------------------------------
+
+javac Server.java
+
+----------------------------------------
+STEP 2 : COMPILE CLIENT
+----------------------------------------
+
+javac Client.java
+
+----------------------------------------
+STEP 3 : RUN SERVER
+----------------------------------------
+
+java Server
+
+----------------------------------------
+STEP 4 : RUN CLIENT
+----------------------------------------
+
+Open new terminal and run:
+
+java Client
+
+========================================
+IMPORTANT NOTES
+========================================
+
+1. Run server before client
+
+2. Keep server terminal open
+
+3. Same port number must be used
+
+Example:
+
+8080
+
+4. Client and server can run on
+different machines
+
+========================================
+```

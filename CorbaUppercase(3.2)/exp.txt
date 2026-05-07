@@ -1,0 +1,341 @@
+========================================
+3.2 CORBA UPPERCASE PROGRAM
+EXPLANATION
+========================================
+
+PROBLEM STATEMENT
+========================================
+
+Develop Changing Case of String to Uppercasing
+distributed application using CORBA to demonstrate
+object brokering.
+Perform operations on 2 different machines.
+
+========================================
+WHAT DOES THE PROBLEM STATEMENT MEAN?
+========================================
+
+We need to create:
+
+1. Distributed application
+2. Using CORBA
+3. Client sends string to server
+4. Server converts string to uppercase
+5. Server sends result back
+6. CORBA acts as object broker
+
+========================================
+WHAT IS CORBA?
+========================================
+
+CORBA stands for:
+
+Common Object Request Broker Architecture
+
+CORBA is used for:
+
+1. Distributed Systems
+2. Client Server Communication
+3. Remote Method Calling
+4. Object Brokering
+
+========================================
+WHAT IS OBJECT BROKERING?
+========================================
+
+Object Brokering means:
+
+A middle software handles communication
+between client and server objects.
+
+In CORBA:
+
+ORB = Object Request Broker
+
+ORB acts as middleman.
+
+========================================
+ARCHITECTURE
+========================================
+
+Client <----> ORB <----> Server
+
+ORB handles:
+
+1. Finding server object
+2. Sending request
+3. Receiving response
+4. Returning result to client
+
+========================================
+PROGRAM FILES
+========================================
+
+1. Uppercase.idl
+2. UppercaseImpl.java
+3. UppercaseServer.java
+4. UppercaseClient.java
+
+========================================
+IDL FILE
+========================================
+
+module UpperModule {
+
+    interface Uppercase {
+
+        string upper_string(in string str);
+
+    };
+};
+
+========================================
+IDL EXPLANATION
+========================================
+
+module UpperModule
+
+Creates CORBA module/package.
+
+----------------------------------------
+
+interface Uppercase
+
+Defines remote interface.
+
+----------------------------------------
+
+string upper_string(in string str)
+
+Method name:
+upper_string
+
+Input:
+string str
+
+Return type:
+string
+
+========================================
+WHY IDL IS NECESSARY?
+========================================
+
+IDL generates:
+
+1. Stub classes
+2. Skeleton classes
+3. Helper classes
+
+using command:
+
+idlj -fall Uppercase.idl
+
+Without IDL:
+CORBA program will not work.
+
+========================================
+UPPERCASEIMPL.JAVA EXPLANATION
+========================================
+
+class UppercaseImpl extends UppercasePOA
+
+Creates servant implementation class.
+
+Implements CORBA interface.
+
+----------------------------------------
+
+public String upper_string(String str)
+
+Remote method callable by client.
+
+----------------------------------------
+
+return str.toUpperCase();
+
+Converts string to uppercase.
+
+----------------------------------------
+EXAMPLE
+----------------------------------------
+
+Input:
+hello
+
+Output:
+HELLO
+
+========================================
+UPPERCASESERVER.JAVA EXPLANATION
+========================================
+
+ORB orb = ORB.init(args, null);
+
+Starts CORBA ORB.
+
+----------------------------------------
+
+POA rootpoa =
+POAHelper.narrow(...)
+
+Gets RootPOA.
+
+POA manages CORBA objects.
+
+----------------------------------------
+
+rootpoa.the_POAManager().activate();
+
+Activates POA manager.
+
+----------------------------------------
+
+UppercaseImpl obj = new UppercaseImpl();
+
+Creates servant object.
+
+----------------------------------------
+
+rootpoa.servant_to_reference(obj);
+
+Converts servant into CORBA object reference.
+
+----------------------------------------
+
+orb.resolve_initial_references("NameService");
+
+Gets naming service.
+
+----------------------------------------
+
+ncRef.rebind(
+ncRef.to_name("Uppercase"),
+href);
+
+Registers object using name:
+
+Uppercase
+
+----------------------------------------
+
+orb.run();
+
+Server waits for client requests.
+
+========================================
+UPPERCASECLIENT.JAVA EXPLANATION
+========================================
+
+ORB orb = ORB.init(args, null);
+
+Starts client ORB.
+
+----------------------------------------
+
+orb.resolve_initial_references("NameService");
+
+Connects naming service.
+
+----------------------------------------
+
+Uppercase obj =
+UppercaseHelper.narrow(
+ncRef.resolve_str("Uppercase"));
+
+Finds remote object named:
+
+Uppercase
+
+----------------------------------------
+
+Scanner sc = new Scanner(System.in);
+
+Takes user input.
+
+----------------------------------------
+
+obj.upper_string(input);
+
+Client remotely calls server method.
+
+----------------------------------------
+
+Server converts string to uppercase
+and returns result.
+
+----------------------------------------
+
+System.out.println(
+"Uppercase String: " + result);
+
+Displays uppercase string.
+
+========================================
+DRY RUN
+========================================
+
+User Input:
+hello world
+
+----------------------------------------
+
+Client sends:
+hello world
+
+----------------------------------------
+
+Server processes:
+HELLO WORLD
+
+----------------------------------------
+
+Client receives:
+HELLO WORLD
+
+========================================
+FINAL OUTPUT
+========================================
+
+Uppercase String: HELLO WORLD
+
+========================================
+HOW THIS WORKS ON 2 MACHINES
+========================================
+
+Machine 1:
+Runs Server
+
+Machine 2:
+Runs Client
+
+CORBA ORB handles communication.
+
+========================================
+IMPORTANT NOTES
+========================================
+
+1. IDL file is compulsory
+
+2. Start tnameserv first
+
+3. Run server before client
+
+4. Same port number must be used everywhere
+
+5. CORBA supports distributed execution
+
+========================================
+
+Interface Definition Language
+
+Used in CORBA to define:
+
+Methods
+Function names
+Parameters
+Return types
+
+between:
+
+Client
+Server

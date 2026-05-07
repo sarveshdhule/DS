@@ -1,0 +1,437 @@
+Yes ✔
+The code meets the problem statement correctly.
+
+The program successfully:
+
+* Creates a Simple Interest web service
+* Takes Principal, Rate, and Time as input
+* Calculates Simple Interest on server
+* Sends result to client
+* Client consumes web service and displays output
+
+```text id="y3n8qp"
+========================================
+7.2 SIMPLE INTEREST WEB SERVICE
+EXPLANATION
+========================================
+
+PROBLEM STATEMENT
+========================================
+
+Create a Simple Interest Calculator
+web service and consume that web service.
+
+========================================
+WHAT DOES THE PROBLEM STATEMENT MEAN?
+========================================
+
+We need to create:
+
+1. A web service server
+2. Client should send:
+   - Principal
+   - Rate
+   - Time
+
+3. Server should calculate
+Simple Interest
+
+4. Server sends result back
+
+5. Client displays output
+
+========================================
+SIMPLE INTEREST FORMULA
+========================================
+
+SI = (P × R × T) / 100
+
+Where:
+
+P = Principal
+R = Rate
+T = Time
+
+========================================
+WHAT IS A WEB SERVICE?
+========================================
+
+A Web Service is a software service
+available over a network.
+
+Client sends request using URL.
+
+Server processes request and sends response.
+
+========================================
+ARCHITECTURE
+========================================
+
+Client ----HTTP Request----> Server
+
+Client <---HTTP Response---- Server
+
+========================================
+SERVER CODE EXPLANATION
+========================================
+
+----------------------------------------
+STEP 1 : IMPORT PACKAGES
+----------------------------------------
+
+import java.io.*
+import java.net.*
+import java.util.*
+import com.sun.net.httpserver.*
+
+Used for:
+
+1. HTTP server
+2. URL handling
+3. Input output operations
+4. HashMap storage
+
+========================================
+STEP 2 : CREATE HTTP SERVER
+========================================
+
+HttpServer server =
+HttpServer.create(
+new InetSocketAddress(8080), 0);
+
+Creates web server on port:
+
+8080
+
+========================================
+STEP 3 : CREATE WEB SERVICE
+========================================
+
+server.createContext("/si", ...)
+
+Creates Simple Interest web service.
+
+========================================
+STEP 4 : GET URL QUERY
+========================================
+
+String query =
+exchange.getRequestURI().getQuery();
+
+Gets data from URL.
+
+----------------------------------------
+EXAMPLE
+----------------------------------------
+
+URL:
+
+http://localhost:8080/si?p=1000&r=5&n=2
+
+----------------------------------------
+
+Query becomes:
+
+p=1000&r=5&n=2
+
+========================================
+STEP 5 : PARSE QUERY
+========================================
+
+parseQuery(query)
+
+Separates:
+
+p = 1000
+r = 5
+n = 2
+
+========================================
+STEP 6 : CONVERT TO NUMBERS
+========================================
+
+double p =
+Double.parseDouble(param.get("p"));
+
+double r =
+Double.parseDouble(param.get("r"));
+
+double n =
+Double.parseDouble(param.get("n"));
+
+Converts strings into numbers.
+
+========================================
+STEP 7 : CALCULATE SIMPLE INTEREST
+========================================
+
+double result =
+p * r * n / 100.0;
+
+----------------------------------------
+EXAMPLE
+----------------------------------------
+
+1000 × 5 × 2
+
+= 10000
+
+10000 / 100
+
+= 100
+
+========================================
+STEP 8 : CREATE RESPONSE
+========================================
+
+String response =
+String.valueOf(result);
+
+Converts result into string.
+
+========================================
+STEP 9 : SEND RESPONSE
+========================================
+
+exchange.sendResponseHeaders(200,
+response.length());
+
+Sends HTTP response.
+
+----------------------------------------
+
+os.write(response.getBytes());
+
+Sends result to client.
+
+========================================
+STEP 10 : START SERVER
+========================================
+
+server.start();
+
+Starts web server.
+
+----------------------------------------
+
+System.out.println("Server started");
+
+Displays:
+
+Server started
+
+========================================
+PARSEQUERY FUNCTION EXPLANATION
+========================================
+
+Used to split URL parameters.
+
+----------------------------------------
+EXAMPLE
+----------------------------------------
+
+Input:
+
+p=1000&r=5&n=2
+
+----------------------------------------
+
+After splitting:
+
+p -> 1000
+r -> 5
+n -> 2
+
+========================================
+CLIENT CODE EXPLANATION
+========================================
+
+----------------------------------------
+STEP 1 : TAKE USER INPUT
+----------------------------------------
+
+Scanner sc = new Scanner(System.in);
+
+Used to take input.
+
+----------------------------------------
+
+Enter Principal:
+
+1000
+
+----------------------------------------
+
+Enter Rate:
+
+5
+
+----------------------------------------
+
+Enter Time:
+
+2
+
+========================================
+STEP 2 : CREATE URL
+========================================
+
+String urlStr =
+"http://localhost:8080/si?p="
++ p + "&r=" + r + "&n=" + t;
+
+----------------------------------------
+EXAMPLE
+----------------------------------------
+
+http://localhost:8080/si?p=1000&r=5&n=2
+
+========================================
+STEP 3 : CREATE URL OBJECT
+========================================
+
+URL url = new URL(urlStr);
+
+Creates URL object.
+
+========================================
+STEP 4 : OPEN CONNECTION
+========================================
+
+HttpURLConnection conn =
+(HttpURLConnection)url.openConnection();
+
+Connects client to server.
+
+========================================
+STEP 5 : SET REQUEST METHOD
+========================================
+
+conn.setRequestMethod("GET");
+
+Uses HTTP GET request.
+
+========================================
+STEP 6 : READ RESPONSE
+========================================
+
+BufferedReader in =
+new BufferedReader(
+new InputStreamReader(
+conn.getInputStream()));
+
+Reads server response.
+
+========================================
+STEP 7 : DISPLAY OUTPUT
+========================================
+
+System.out.println(
+"Simple Interest: " + response);
+
+Displays final result.
+
+========================================
+DRY RUN
+========================================
+
+USER INPUT
+----------------------------------------
+
+Principal = 1000
+
+Rate = 5
+
+Time = 2
+
+========================================
+CLIENT REQUEST
+========================================
+
+http://localhost:8080/si?p=1000&r=5&n=2
+
+========================================
+SERVER PROCESSING
+========================================
+
+SI = (1000 × 5 × 2) / 100
+
+----------------------------------------
+
+= 100
+
+========================================
+SERVER RESPONSE
+========================================
+
+100
+
+========================================
+CLIENT OUTPUT
+========================================
+
+Simple Interest: 100
+
+========================================
+HOW CLIENT CONSUMES WEB SERVICE
+========================================
+
+1. Client sends URL request
+
+2. Server receives request
+
+3. Server calculates SI
+
+4. Server sends result
+
+5. Client displays output
+
+========================================
+HOW TO RUN
+========================================
+
+----------------------------------------
+STEP 1 : COMPILE SERVER
+----------------------------------------
+
+javac Server.java
+
+----------------------------------------
+STEP 2 : COMPILE CLIENT
+----------------------------------------
+
+javac Client.java
+
+----------------------------------------
+STEP 3 : RUN SERVER
+----------------------------------------
+
+java Server
+
+----------------------------------------
+STEP 4 : RUN CLIENT
+----------------------------------------
+
+Open new terminal and run:
+
+java Client
+
+========================================
+IMPORTANT NOTES
+========================================
+
+1. Run server before client
+
+2. Keep server terminal open
+
+3. Same port number must be used
+
+Example:
+
+8080
+
+4. Client and server can run on
+different machines
+
+========================================
+```

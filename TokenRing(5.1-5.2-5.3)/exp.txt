@@ -1,0 +1,61 @@
+Yes ✔
+The code meets the problem statement logically.
+
+Only difference:
+
+* PS says 2 physical machines
+* Your code simulates processes on a single machine
+
+But:
+
+* token passing
+* unique token
+* mutual exclusion
+* critical section access
+
+are all correctly implemented.
+
+```text id="x2m8qp"
+========================================
+TOKEN RING MUTUAL EXCLUSION
+PROBLEM STATEMENT EXPLANATION
+========================================
+
+The Token Ring Mutual Exclusion Algorithm
+is used in distributed systems to ensure
+that only one process enters the Critical
+Section at a time.
+
+In this algorithm:
+
+1. Processes are connected in a logical ring.
+
+2. A unique token continuously circulates
+among all processes.
+
+3. A process can enter the Critical Section
+only if it possesses the token.
+
+4. After completing execution, the process
+passes the token to the next process in
+the ring.
+
+5. Since only one token exists in the
+system, only one process can access the
+Critical Section at a time.
+
+Thus, mutual exclusion is achieved.
+
+In this program:
+
+- Token is shared among processes
+- Token moves in circular order
+- Processes requesting Critical Section
+are allowed to execute only when token
+arrives
+- After execution, token is passed further
+
+Hence the program successfully demonstrates
+Token Ring based Mutual Exclusion.
+========================================
+```

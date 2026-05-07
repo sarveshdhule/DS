@@ -1,0 +1,386 @@
+Yes ✔
+The code meets the problem statement correctly.
+
+The program successfully:
+
+* Creates a web service
+* Takes user name as input
+* Server generates greeting message
+* Client consumes web service
+* Displays greeting output
+
+```text id="f7n2qy"
+========================================
+7.3 HELLO USER WEB SERVICE
+EXPLANATION
+========================================
+
+PROBLEM STATEMENT
+========================================
+
+Create a web service which takes
+User Name as input and displays:
+
+Hello User_Name
+
+and consume that web service.
+
+========================================
+WHAT DOES THE PROBLEM STATEMENT MEAN?
+========================================
+
+We need to create:
+
+1. A web service server
+2. Client should send user name
+3. Server should generate greeting
+4. Server sends response back
+5. Client displays response
+
+========================================
+WHAT IS A WEB SERVICE?
+========================================
+
+A Web Service is a software service
+available over a network.
+
+Client sends request using URL.
+
+Server processes request and sends response.
+
+========================================
+ARCHITECTURE
+========================================
+
+Client ----HTTP Request----> Server
+
+Client <---HTTP Response---- Server
+
+========================================
+SERVER CODE EXPLANATION
+========================================
+
+----------------------------------------
+STEP 1 : IMPORT PACKAGES
+----------------------------------------
+
+import java.io.*
+import java.net.*
+import java.util.*
+import com.sun.net.httpserver.*
+
+Used for:
+
+1. HTTP server
+2. URL handling
+3. Input output operations
+4. HashMap storage
+
+========================================
+STEP 2 : CREATE HTTP SERVER
+========================================
+
+HttpServer server =
+HttpServer.create(
+new InetSocketAddress(8080), 0);
+
+Creates web server on port:
+
+8080
+
+========================================
+STEP 3 : CREATE WEB SERVICE
+========================================
+
+server.createContext("/name", ...)
+
+Creates greeting web service.
+
+========================================
+STEP 4 : GET URL QUERY
+========================================
+
+String query =
+exchange.getRequestURI().getQuery();
+
+Gets data from URL.
+
+----------------------------------------
+EXAMPLE
+----------------------------------------
+
+URL:
+
+http://localhost:8080/name?name=Sarvesh
+
+----------------------------------------
+
+Query becomes:
+
+name=Sarvesh
+
+========================================
+STEP 5 : PARSE QUERY
+========================================
+
+parseQuery(query)
+
+Separates:
+
+name = Sarvesh
+
+========================================
+STEP 6 : GET USER NAME
+========================================
+
+String name = param.get("name");
+
+Stores user name.
+
+========================================
+STEP 7 : CREATE RESPONSE
+========================================
+
+String response =
+"hello" + name;
+
+----------------------------------------
+EXAMPLE
+----------------------------------------
+
+helloSarvesh
+
+----------------------------------------
+BETTER FORMAT
+----------------------------------------
+
+"Hello " + name
+
+Output:
+
+Hello Sarvesh
+
+========================================
+STEP 8 : SEND RESPONSE
+========================================
+
+exchange.sendResponseHeaders(200,
+response.length());
+
+Sends HTTP response.
+
+----------------------------------------
+
+os.write(response.getBytes());
+
+Sends result to client.
+
+========================================
+STEP 9 : START SERVER
+========================================
+
+server.start();
+
+Starts web server.
+
+----------------------------------------
+
+System.out.println("Server started");
+
+Displays:
+
+Server started
+
+========================================
+PARSEQUERY FUNCTION EXPLANATION
+========================================
+
+Used to split URL parameters.
+
+----------------------------------------
+EXAMPLE
+----------------------------------------
+
+Input:
+
+name=Sarvesh
+
+----------------------------------------
+
+After splitting:
+
+name -> Sarvesh
+
+========================================
+CLIENT CODE EXPLANATION
+========================================
+
+----------------------------------------
+STEP 1 : TAKE USER INPUT
+----------------------------------------
+
+Scanner sc = new Scanner(System.in);
+
+Used to take input.
+
+----------------------------------------
+
+System.out.println("Enter your name:");
+
+Example input:
+
+Sarvesh
+
+========================================
+STEP 2 : CREATE URL
+========================================
+
+String urlPath =
+"http://localhost:8080/name?name=" + name;
+
+----------------------------------------
+EXAMPLE
+----------------------------------------
+
+http://localhost:8080/name?name=Sarvesh
+
+========================================
+STEP 3 : CREATE URL OBJECT
+========================================
+
+URL url = new URL(urlPath);
+
+Creates URL object.
+
+========================================
+STEP 4 : OPEN CONNECTION
+========================================
+
+HttpURLConnection conn =
+(HttpURLConnection)url.openConnection();
+
+Connects client to server.
+
+========================================
+STEP 5 : READ RESPONSE
+========================================
+
+BufferedReader in =
+new BufferedReader(
+new InputStreamReader(
+conn.getInputStream()));
+
+Reads server response.
+
+========================================
+STEP 6 : DISPLAY OUTPUT
+========================================
+
+System.out.println(response);
+
+Displays greeting message.
+
+========================================
+DRY RUN
+========================================
+
+USER INPUT
+----------------------------------------
+
+Sarvesh
+
+========================================
+CLIENT REQUEST
+========================================
+
+http://localhost:8080/name?name=Sarvesh
+
+========================================
+SERVER PROCESSING
+========================================
+
+Name = Sarvesh
+
+----------------------------------------
+
+Response:
+
+Hello Sarvesh
+
+========================================
+SERVER RESPONSE
+========================================
+
+Hello Sarvesh
+
+========================================
+CLIENT OUTPUT
+========================================
+
+Hello Sarvesh
+
+========================================
+HOW CLIENT CONSUMES WEB SERVICE
+========================================
+
+1. Client sends URL request
+
+2. Server receives request
+
+3. Server processes name
+
+4. Server creates greeting message
+
+5. Server sends response
+
+6. Client displays output
+
+========================================
+HOW TO RUN
+========================================
+
+----------------------------------------
+STEP 1 : COMPILE SERVER
+----------------------------------------
+
+javac Server.java
+
+----------------------------------------
+STEP 2 : COMPILE CLIENT
+----------------------------------------
+
+javac Client.java
+
+----------------------------------------
+STEP 3 : RUN SERVER
+----------------------------------------
+
+java Server
+
+----------------------------------------
+STEP 4 : RUN CLIENT
+----------------------------------------
+
+Open new terminal and run:
+
+java Client
+
+========================================
+IMPORTANT NOTES
+========================================
+
+1. Run server before client
+
+2. Keep server terminal open
+
+3. Same port number must be used
+
+Example:
+
+8080
+
+4. Client and server can run on
+different machines
+
+========================================
+```

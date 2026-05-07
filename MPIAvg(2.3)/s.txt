@@ -1,0 +1,289 @@
+========================================
+MPI PROGRAM EXECUTION STEPS (LINUX / WSL)
+========================================
+
+========================================
+PART 1 : RUNNING ON SAME MACHINE
+========================================
+
+----------------------------------------
+STEP 1 : CHECK JAVA VERSION
+----------------------------------------
+
+Run:
+
+java -version
+javac -version
+
+Recommended:
+JDK 8
+
+----------------------------------------
+STEP 2 : CHECK MPJ INSTALLATION
+----------------------------------------
+
+Check MPJ folder:
+
+ls ~/mpj-v0_44
+
+You should see:
+
+bin  lib  doc  src
+
+----------------------------------------
+STEP 3 : SET MPJ PATH
+----------------------------------------
+
+Run:
+
+export MPJ_HOME=~/mpj-v0_44
+
+export PATH=$MPJ_HOME/bin:$PATH
+
+----------------------------------------
+STEP 4 : GO TO PROJECT FOLDER
+----------------------------------------
+
+Example:
+
+cd "/mnt/c/Users/AA/OneDrive/Desktop/DS_Practical/MPIAvg(2.3)"
+
+----------------------------------------
+STEP 5 : COMPILE PROGRAM
+----------------------------------------
+
+Syntax:
+
+javac -cp .:$MPJ_HOME/lib/mpj.jar FileName.java
+
+Example:
+
+javac -cp .:$MPJ_HOME/lib/mpj.jar MPIAverage.java
+
+----------------------------------------
+STEP 6 : RUN PROGRAM
+----------------------------------------
+
+Syntax:
+
+mpjrun.sh -np 4 ClassName
+
+Example:
+
+mpjrun.sh -np 4 MPIAverage
+
+----------------------------------------
+EXPLANATION
+----------------------------------------
+
+-np 4
+
+means:
+
+Run 4 parallel MPI processes
+
+Processes created:
+
+Process 0
+Process 1
+Process 2
+Process 3
+
+----------------------------------------
+EXPECTED OUTPUT
+----------------------------------------
+
+Process 0 Local Avg: 1.5
+Process 1 Local Avg: 3.5
+Process 2 Local Avg: 5.5
+Process 3 Local Avg: 7.5
+
+Final Average: 4.5
+
+
+
+
+______________________________________________________
+________________________________________________________
+========================================
+PART 2 : RUNNING ON DIFFERENT MACHINES
+========================================
+
+========================================
+REQUIREMENTS
+========================================
+
+1. Both machines connected to same WiFi/LAN
+2. MPJ installed on both systems
+3. Same Java version on both systems
+4. Same Java files on both systems
+
+----------------------------------------
+EXAMPLE IP ADDRESSES
+----------------------------------------
+
+Machine 1 IP:
+192.168.1.10
+
+Machine 2 IP:
+192.168.1.11
+
+========================================
+STEP 1 : CHECK IP ADDRESS
+========================================
+
+Run on both systems:
+
+hostname -I
+
+Example Output:
+
+192.168.1.10
+
+========================================
+STEP 2 : SET MPJ PATH ON BOTH MACHINES
+========================================
+
+Run:
+
+export MPJ_HOME=~/mpj-v0_44
+
+export PATH=$MPJ_HOME/bin:$PATH
+
+========================================
+STEP 3 : COMPILE PROGRAM ON BOTH MACHINES
+========================================
+
+Run:
+
+javac -cp .:$MPJ_HOME/lib/mpj.jar MPIAverage.java
+
+========================================
+STEP 4 : START MPJ DAEMON
+========================================
+
+Run on BOTH machines:
+
+mpjdaemon.sh
+
+Keep terminal open.
+
+========================================
+STEP 5 : CREATE MACHINES FILE
+========================================
+
+Create file named:
+
+machines
+
+Contents:
+
+192.168.1.10
+192.168.1.11
+
+One IP per line.
+
+========================================
+STEP 6 : RUN PROGRAM FROM MASTER MACHINE
+========================================
+
+Run ONLY on Machine 1:
+
+mpjrun.sh -machinesfile machines -np 4 MPIAverage
+
+========================================
+WHAT HAPPENS INTERNALLY
+========================================
+
+1. Root process starts execution
+2. MPI creates processes on both machines
+3. Scatter distributes array chunks
+4. Each process computes local average
+5. Gather sends results back to root
+6. Root computes final average
+
+========================================
+COMMON ERRORS
+========================================
+
+1. mpjrun.sh not found
+
+Reason:
+Wrong MPJ path
+
+Fix:
+
+export PATH=$MPJ_HOME/bin:$PATH
+
+----------------------------------------
+
+2. Permission denied
+
+Fix:
+
+chmod +x ~/mpj-v0_44/bin/mpjrun.sh
+
+----------------------------------------
+
+3. Connection refused
+
+Reason:
+Firewall issue
+
+----------------------------------------
+
+4. Host unreachable
+
+Reason:
+Wrong IP address
+
+----------------------------------------
+
+5. Class not found
+
+Reason:
+Program not compiled
+
+Fix:
+
+javac -cp .:$MPJ_HOME/lib/mpj.jar MPIAverage.java
+
+========================================
+IMPORTANT NOTES
+========================================
+
+1. Array size must divide equally by number of processes
+
+Example:
+
+n = 8
+np = 4
+
+Each process gets:
+2 elements
+
+----------------------------------------
+
+2. Use JDK 8 for MPJ 0.44
+
+----------------------------------------
+
+3. File name and class name must match
+
+Example:
+
+MPIAverage.java
+
+must contain:
+
+public class MPIAverage
+
+----------------------------------------
+
+4. Never name file:
+
+MPI.java
+
+because it conflicts with MPI library.
+
+========================================

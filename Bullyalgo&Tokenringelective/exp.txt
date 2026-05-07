@@ -1,0 +1,204 @@
+========================================
+BULLY ALGORITHM
+PROBLEM STATEMENT EXPLANATION
+========================================
+
+The Bully Algorithm is a leader election
+algorithm used in distributed systems.
+
+Its purpose is to elect a new coordinator
+when the current coordinator fails.
+
+In this algorithm:
+
+1. Every process has a unique ID.
+
+2. The process with the highest ID becomes
+the coordinator.
+
+3. If the coordinator fails, another process
+detects the failure and starts an election.
+
+4. The initiator process sends ELECTION
+messages to all higher-ID active processes.
+
+5. Higher processes respond and continue
+the election process.
+
+6. If no higher active process exists,
+that process becomes the new coordinator.
+
+7. Finally, the new coordinator is announced
+to all processes.
+
+========================================
+MESSAGE EXCHANGE
+========================================
+
+The algorithm prints messages exchanged
+between processes such as:
+
+- Election messages
+- Coordinator announcement
+- Failure detection
+
+Example:
+
+Process 2 sends ELECTION to 3
+
+Process 3 sends ELECTION to 4
+
+Process 3 becomes COORDINATOR
+
+========================================
+TIME COMPLEXITY
+========================================
+
+In the worst case:
+
+Every process may communicate with all
+higher-ID processes.
+
+Therefore, time complexity becomes:
+
+O(n²)
+
+where:
+
+n = number of processes
+
+========================================
+HOW THE PROGRAM WORKS
+========================================
+
+1. Initially the highest-ID process acts
+as coordinator.
+
+2. Coordinator failure is simulated.
+
+3. Another process starts election.
+
+4. Election messages are exchanged.
+
+5. Highest active process becomes the
+new coordinator.
+
+Thus the Bully Algorithm successfully
+performs leader election in distributed
+systems.
+
+========================================
+========================================
+
+
+
+
+
+
+========================================
+TOKEN RING LEADER ELECTION
+PROBLEM STATEMENT EXPLANATION
+========================================
+
+The Token Ring Election Algorithm is used
+in distributed systems to elect a leader
+or coordinator among multiple processes.
+
+In this algorithm:
+
+1. Processes are connected in a logical ring.
+
+2. Each process has a unique process ID.
+
+3. A process starts election by passing
+an election token around the ring.
+
+4. The token travels sequentially from
+one process to the next process.
+
+5. While passing the token, process IDs
+are compared.
+
+6. The process having the highest ID
+is selected as the leader.
+
+7. After one complete rotation of the
+token around the ring, the leader is elected.
+
+========================================
+MESSAGE EXCHANGE
+========================================
+
+The algorithm prints messages exchanged
+between processes such as:
+
+- Token passing messages
+- Election initiation messages
+- Leader announcement
+
+Example:
+
+Token at process 2
+
+Token at process 3
+
+Token at process 4
+
+Leader elected is: 4
+
+========================================
+HOW THE PROGRAM WORKS
+========================================
+
+1. Processes are arranged in ring structure.
+
+2. One process starts election.
+
+3. Token moves circularly among processes.
+
+4. Active processes participate in election.
+
+5. Highest process ID is selected as leader.
+
+6. Leader is announced after token
+completes one full round.
+
+========================================
+WHY TOKEN RING ALGORITHM IS USED
+========================================
+
+1. Simple leader election mechanism
+
+2. Avoids conflicts between processes
+
+3. Provides organized communication
+
+4. Suitable for ring-based distributed systems
+
+========================================
+TIME COMPLEXITY
+========================================
+
+The token visits every process once.
+
+Therefore:
+
+Time Complexity = O(n)
+
+where:
+
+n = number of processes
+
+========================================
+CONCLUSION
+========================================
+
+The Token Ring Election Algorithm elects
+a coordinator by circulating a token in
+a logical ring and selecting the highest
+active process ID as leader.
+
+Thus leader election is successfully
+performed in distributed systems.
+
+========================================

@@ -1,0 +1,332 @@
+
+========================================
+1.1 ADDITION SERVER USING RMI
+EXPLANATION
+========================================
+
+PROBLEM STATEMENT
+========================================
+
+Implement client/server process
+communication using RMI for
+Addition of Numbers on
+2 different machines.
+
+========================================
+WHAT DOES THE PROBLEM STATEMENT MEAN?
+========================================
+
+We need to create:
+
+1. RMI Server
+2. RMI Client
+3. Remote method for addition
+4. Client sends numbers
+5. Server performs addition
+6. Server sends result back
+7. Communication occurs remotely
+
+========================================
+WHAT IS RMI?
+========================================
+
+RMI stands for:
+
+Remote Method Invocation
+
+RMI allows:
+
+One Java program to call methods
+of another Java program running
+on another machine.
+
+========================================
+ARCHITECTURE
+========================================
+
+Client ----RMI Call----> Server
+
+Client <---Result-------- Server
+
+========================================
+RMI COMPONENTS
+========================================
+
+1. Remote Interface
+2. Server Implementation
+3. RMI Server
+4. RMI Client
+5. RMI Registry
+
+========================================
+FILES USED
+========================================
+
+1. AddServerIntf.java
+2. AddServerImpl.java
+3. AddServer.java
+4. AddClient.java
+
+========================================
+REMOTE INTERFACE EXPLANATION
+========================================
+
+public interface AddServerIntf
+extends Remote
+
+Defines remote methods.
+
+----------------------------------------
+
+double add(double d1, double d2)
+throws RemoteException;
+
+Remote addition method.
+
+----------------------------------------
+
+RemoteException handles network errors.
+
+========================================
+SERVER IMPLEMENTATION EXPLANATION
+========================================
+
+class AddServerImpl
+extends UnicastRemoteObject
+implements AddServerIntf
+
+Creates remote object.
+
+----------------------------------------
+
+extends UnicastRemoteObject
+
+Makes object remotely accessible.
+
+----------------------------------------
+
+implements AddServerIntf
+
+Implements remote interface methods.
+
+========================================
+ADD METHOD
+========================================
+
+public double add(double d1, double d2)
+
+Performs addition.
+
+----------------------------------------
+EXAMPLE
+----------------------------------------
+
+10 + 20
+
+= 30
+
+========================================
+SERVER PROGRAM EXPLANATION
+========================================
+
+AddServerImpl obj =
+new AddServerImpl();
+
+Creates remote object.
+
+----------------------------------------
+
+Naming.rebind("AddServer", obj);
+
+Registers object with RMI Registry.
+
+Name used:
+
+AddServer
+
+----------------------------------------
+
+System.out.println(
+"Server is ready...");
+
+Displays server status.
+
+========================================
+CLIENT PROGRAM EXPLANATION
+========================================
+
+String url =
+"rmi://localhost/AddServer";
+
+Specifies server location.
+
+----------------------------------------
+
+Naming.lookup(url);
+
+Finds remote object.
+
+----------------------------------------
+
+AddServerIntf obj =
+(AddServerIntf) Naming.lookup(url);
+
+Gets remote object reference.
+
+----------------------------------------
+
+obj.add(d1, d2);
+
+Calls remote add method.
+
+----------------------------------------
+
+Server executes method remotely
+and sends result back.
+
+========================================
+DRY RUN
+========================================
+
+CLIENT VALUES
+----------------------------------------
+
+d1 = 10
+
+d2 = 20
+
+========================================
+CLIENT REQUEST
+========================================
+
+obj.add(10, 20)
+
+========================================
+SERVER PROCESSING
+========================================
+
+10 + 20
+
+= 30
+
+========================================
+SERVER RESPONSE
+========================================
+
+30
+
+========================================
+CLIENT OUTPUT
+========================================
+
+First Number: 10.0
+
+Second Number: 20.0
+
+Sum: 30.0
+
+========================================
+HOW RMI WORKS INTERNALLY
+========================================
+
+1. Server creates remote object
+
+2. Server registers object in registry
+
+3. Client searches object using lookup
+
+4. Client calls remote method
+
+5. Server executes method
+
+6. Result returned to client
+
+========================================
+HOW TO RUN
+========================================
+
+----------------------------------------
+STEP 1 : COMPILE FILES
+----------------------------------------
+
+javac *.java
+
+----------------------------------------
+STEP 2 : START RMI REGISTRY
+----------------------------------------
+
+rmiregistry
+
+Keep terminal open.
+
+----------------------------------------
+STEP 3 : RUN SERVER
+----------------------------------------
+
+Open new terminal:
+
+java AddServer
+
+----------------------------------------
+EXPECTED OUTPUT
+----------------------------------------
+
+Server is ready...
+
+----------------------------------------
+STEP 4 : RUN CLIENT
+----------------------------------------
+
+Open another terminal:
+
+java AddClient
+
+========================================
+EXPECTED OUTPUT
+========================================
+
+First Number: 10.0
+
+Second Number: 20.0
+
+Sum: 30.0
+
+========================================
+HOW THIS WORKS ON 2 MACHINES
+========================================
+
+Machine 1:
+Runs RMI Server
+
+Machine 2:
+Runs RMI Client
+
+----------------------------------------
+
+Client URL becomes:
+
+rmi://SERVER_IP/AddServer
+
+----------------------------------------
+EXAMPLE
+----------------------------------------
+
+rmi://192.168.1.10/AddServer
+
+========================================
+IMPORTANT NOTES
+========================================
+
+1. Start rmiregistry before server
+
+2. Run server before client
+
+3. Same Java version preferred
+
+4. Firewall should allow connection
+
+5. Client and server can run on
+different machines
+
+========================================
+```

@@ -1,0 +1,477 @@
+```text id="k8m2rp"
+========================================
+2.4 MPI RECIPROCAL PROGRAM EXPLANATION
+========================================
+
+PROBLEM STATEMENT
+========================================
+
+Design a distributed application using MPI where:
+
+1. Root process has an array
+2. Array is divided among worker processes
+3. Each process calculates reciprocal of elements
+4. Resultant reciprocal array is displayed at root process
+
+========================================
+DOES THE CODE MATCH THE PROBLEM STATEMENT?
+========================================
+
+YES, the code matches the problem statement.
+
+The code performs:
+
+1. MPI distributed computation
+2. Root process creates array
+3. Scatter distributes data
+4. Worker processes calculate reciprocals
+5. Gather collects reciprocal values
+6. Root displays final reciprocal array
+
+========================================
+WHAT IS MPI?
+========================================
+
+MPI stands for:
+
+Message Passing Interface
+
+MPI is used for:
+
+1. Parallel Computing
+2. Distributed Systems
+3. Communication between processes
+4. High performance computation
+
+MPI allows multiple processes to work together.
+
+========================================
+IMPORTANT MPI TERMS
+========================================
+
+1. PROCESS
+----------------------------------------
+
+Independent running unit.
+
+Example:
+
+Process 0
+Process 1
+Process 2
+Process 3
+
+----------------------------------------
+
+2. ROOT PROCESS
+----------------------------------------
+
+Usually Process 0.
+
+Responsible for:
+
+1. Creating array
+2. Distributing data
+3. Collecting results
+
+----------------------------------------
+
+3. SCATTER
+----------------------------------------
+
+Scatter means:
+
+Divide and distribute data among processes.
+
+Example:
+
+Array:
+1 2 3 4 5 6 7 8
+
+After Scatter:
+
+Process 0 -> 1 2
+Process 1 -> 3 4
+Process 2 -> 5 6
+Process 3 -> 7 8
+
+----------------------------------------
+
+4. GATHER
+----------------------------------------
+
+Gather means:
+
+Collect results back to root process.
+
+========================================
+WHAT IS RECIPROCAL?
+========================================
+
+Reciprocal means:
+
+1 / number
+
+----------------------------------------
+EXAMPLES
+----------------------------------------
+
+1 reciprocal = 1/1 = 1.0
+2 reciprocal = 1/2 = 0.5
+4 reciprocal = 1/4 = 0.25
+
+========================================
+CODE EXPLANATION
+========================================
+
+----------------------------------------
+STEP 1 : IMPORT MPI PACKAGE
+----------------------------------------
+
+import mpi.*;
+
+Imports MPI library.
+
+Needed for:
+1. Scatter
+2. Gather
+3. Parallel processing
+
+========================================
+STEP 2 : CREATE CLASS
+========================================
+
+public class MPIReciprocal
+
+Creates Java class.
+
+========================================
+STEP 3 : MAIN METHOD
+========================================
+
+public static void main(String args[])
+
+Program execution starts here.
+
+========================================
+STEP 4 : INITIALIZE MPI
+========================================
+
+MPI.Init(args);
+
+Starts MPI environment.
+
+Without this:
+MPI functions will not work.
+
+========================================
+STEP 5 : GET PROCESS RANK
+========================================
+
+int rank = MPI.COMM_WORLD.Rank();
+
+Each process gets unique ID.
+
+Example:
+
+Process 0 -> rank 0
+Process 1 -> rank 1
+Process 2 -> rank 2
+Process 3 -> rank 3
+
+========================================
+STEP 6 : GET NUMBER OF PROCESSES
+========================================
+
+int size = MPI.COMM_WORLD.Size();
+
+Returns total number of processes.
+
+Example:
+
+4
+
+========================================
+STEP 7 : TOTAL ARRAY SIZE
+========================================
+
+int n = 8;
+
+Total elements in array:
+8
+
+========================================
+STEP 8 : CHUNK SIZE
+========================================
+
+int chunkSize = n / size;
+
+If:
+
+n = 8
+size = 4
+
+Then:
+
+chunkSize = 2
+
+Each process gets:
+2 elements
+
+========================================
+STEP 9 : SEND ARRAY
+========================================
+
+int[] send = null;
+
+Main array stored at root process.
+
+========================================
+STEP 10 : RECEIVE ARRAY
+========================================
+
+int[] recv = new int[chunkSize];
+
+Each process stores received chunk here.
+
+========================================
+STEP 11 : ROOT CREATES ARRAY
+========================================
+
+if (rank == 0)
+
+Only root process creates array.
+
+----------------------------------------
+
+send = new int[]{1,2,3,4,5,6,7,8};
+
+Array becomes:
+
+1 2 3 4 5 6 7 8
+
+========================================
+STEP 12 : OTHER PROCESSES
+========================================
+
+else
+send = new int[n];
+
+Worker processes create empty arrays.
+
+========================================
+STEP 13 : SCATTER OPERATION
+========================================
+
+MPI.COMM_WORLD.Scatter(...)
+
+Scatter distributes equal chunks.
+
+----------------------------------------
+AFTER SCATTER
+----------------------------------------
+
+Process 0 -> 1 2
+Process 1 -> 3 4
+Process 2 -> 5 6
+Process 3 -> 7 8
+
+========================================
+STEP 14 : RECIPROCAL ARRAY
+========================================
+
+double[] recArr = new double[chunkSize];
+
+Stores reciprocal values.
+
+========================================
+STEP 15 : RECIPROCAL CALCULATION
+========================================
+
+for (int i = 0; i < recv.length; i++)
+recArr[i] = 1.0 / recv[i];
+
+Each process calculates reciprocal.
+
+----------------------------------------
+EXAMPLES
+----------------------------------------
+
+Process 0:
+
+1 -> 1/1 = 1.0
+2 -> 1/2 = 0.5
+
+Process 1:
+
+3 -> 1/3 = 0.3333
+4 -> 1/4 = 0.25
+
+Process 2:
+
+5 -> 1/5 = 0.2
+6 -> 1/6 = 0.1666
+
+Process 3:
+
+7 -> 1/7 = 0.1428
+8 -> 1/8 = 0.125
+
+========================================
+STEP 16 : RESULT ARRAY
+========================================
+
+double[] result = new double[n];
+
+Stores final reciprocal array at root process.
+
+========================================
+STEP 17 : GATHER OPERATION
+========================================
+
+MPI.COMM_WORLD.Gather(...)
+
+Collects reciprocal arrays back to root.
+
+----------------------------------------
+GATHER RESULT
+----------------------------------------
+
+result =
+
+[
+1.0,
+0.5,
+0.3333,
+0.25,
+0.2,
+0.1666,
+0.1428,
+0.125
+]
+
+========================================
+STEP 18 : ROOT PRINTS FINAL ARRAY
+========================================
+
+if (rank == 0)
+
+Only root process prints final result.
+
+----------------------------------------
+
+System.out.print("Reciprocal Array: ");
+
+Prints heading.
+
+========================================
+STEP 19 : PRINT ALL RECIPROCALS
+========================================
+
+for (int i = 0; i < result.length; i++)
+System.out.print(result[i] + " ");
+
+Prints all reciprocal values.
+
+========================================
+STEP 20 : FINALIZE MPI
+========================================
+
+MPI.Finalize();
+
+Stops MPI environment.
+
+========================================
+DRY RUN
+========================================
+
+INITIAL ARRAY
+----------------------------------------
+
+1 2 3 4 5 6 7 8
+
+========================================
+SCATTER DISTRIBUTION
+========================================
+
+Process 0 -> 1 2
+Process 1 -> 3 4
+Process 2 -> 5 6
+Process 3 -> 7 8
+
+========================================
+LOCAL RECIPROCALS
+========================================
+
+Process 0:
+1.0 0.5
+
+Process 1:
+0.3333 0.25
+
+Process 2:
+0.2 0.1666
+
+Process 3:
+0.1428 0.125
+
+========================================
+GATHER RESULT
+========================================
+
+[
+1.0,
+0.5,
+0.3333,
+0.25,
+0.2,
+0.1666,
+0.1428,
+0.125
+]
+
+========================================
+FINAL OUTPUT
+========================================
+
+Reciprocal Array:
+
+1.0 0.5 0.3333 0.25 0.2 0.1666 0.1428 0.125
+
+========================================
+HOW THIS WORKS ON MULTIPLE MACHINES
+========================================
+
+Machine 1:
+Runs some MPI processes
+
+Machine 2:
+Runs remaining MPI processes
+
+MPI internally handles:
+
+1. Process creation
+2. Communication
+3. Data transfer
+4. Scatter
+5. Gather
+
+Program logic remains same.
+
+========================================
+IMPORTANT NOTE
+========================================
+
+n must be divisible by number of processes.
+
+Example:
+
+n = 8
+np = 4
+
+Each process gets:
+
+2 elements
+
+========================================
+```
